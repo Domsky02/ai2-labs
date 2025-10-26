@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Szczegóły Pomiaru{% endblock %}
+
+{% block body %}
+    <main class="container">
+        <h1>Szczegóły Pomiaru Pogody</h1>
+
+        <h2>Lokalizacja: {{ weather_data.location.city }}, {{ weather_data.location.country }}</h2>
+
+        <table class="details-table">
+            <tr><th>Data/Czas</th><td>{{ weather_data.date|date('Y-m-d H:i:s') }}</td></tr>
+            <tr><th>Temperatura (°C)</th><td>{{ weather_data.temperature }}</td></tr>
+            <tr><th>Wilgotność (%)</th><td>{{ weather_data.humidity }}</td></tr>
+            <tr><th>Prędkość wiatru</th><td>{{ weather_data.windSpeed }}</td></tr>
+            <tr><th>Poziom zachmurzenia (%)</th><td>{{ weather_data.cloudCoverLevel }}</td></tr>
+            <tr><th>Prawdopodobieństwo opadów (%)</th><td>{{ weather_data.precipitationProbability }}</td></tr>
+            <tr><th>Wskaźnik UV</th><td>{{ weather_data.uvIndex }}</td></tr>
+        </table>
+
+        <div class="actions mt-4">
+            <a href="{{ path('app_weatherdata_edit', {'id': weather_data.id}) }}" class="edit-link">Edytuj</a>
+            <a href="{{ path('app_weatherdata_index') }}" class="back-link">Powrót do listy</a>
+        </div>
+    </main>
+{% endblock %}

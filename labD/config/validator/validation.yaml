@@ -1,0 +1,56 @@
+# config/validator/validation.yaml
+
+App\Entity\Location:
+    properties:
+        city:
+            # Reguły stosowane domyślnie
+            - NotBlank:
+                  groups: ['Default', 'create']
+            - Length:
+                  min: 2
+                  max: 255
+                  groups: ['Default', 'create']
+                  minMessage: "Nazwa miasta musi mieć co najmniej {{ limit }} znaki."
+                  maxMessage: "Nazwa miasta nie może być dłuższa niż {{ limit }} znaków."
+
+        country:
+            - NotBlank:
+                  groups: ['Default', 'create']
+            - Length:
+                  min: 2
+                  max: 2
+                  groups: ['Default', 'create']
+                  exactMessage: "Kod kraju musi mieć dokładnie {{ limit }} znaki (np. PL)."
+
+        latitude:
+            - NotNull:
+                  groups: ['Default', 'create']
+            - Type:
+                  type: float
+                  groups: ['Default', 'create']
+            - Range:
+                  min: -90
+                  max: 90
+                  groups: ['Default', 'create']
+                  notInRangeMessage: "Szerokość geograficzna musi być między {{ min }} a {{ max }}."
+
+App\Entity\WeatherData:
+    properties:
+        temperature:
+            - NotNull: { groups: ['Default', 'create', 'edit'] }
+            - Type:
+                  type: float
+                  groups: ['Default', 'create', 'edit']
+            - Range:
+                  min: -60
+                  max: 60
+                  groups: ['Default', 'create', 'edit']
+                  notInRangeMessage: "Temperatura {{ value }} poza zakresem {{ min }} do {{ max }}."
+
+        humidity:
+            - NotNull: { groups: ['Default', 'create', 'edit'] }
+            - Range:
+                  min: 0
+                  max: 100
+                  groups: ['Default', 'create', 'edit']
+                  notInRangeMessage: "Wilgotność musi być w zakresie od {{ min }}% do {{ max }}%."

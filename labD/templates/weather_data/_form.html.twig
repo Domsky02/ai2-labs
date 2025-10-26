@@ -1,0 +1,12 @@
+{{ form_start(form) }}
+<div class="form-row">{{ form_row(form.location) }}</div>
+<div class="form-row">{{ form_row(form.date) }}</div>
+<div class="form-row">{{ form_row(form.temperature) }}</div>
+<div class="form-row">{{ form_row(form.humidity) }}</div>
+<div class="form-row">{{ form_row(form.windSpeed) }}</div>
+<div class="form-row">{{ form_row(form.cloudCoverLevel) }}</div>
+<div class="form-row">{{ form_row(form.precipitationProbability) }}</div>
+<div class="form-row">{{ form_row(form.uvIndex) }}</div>
+
+<button class="btn btn-save">{{ button_label|default('Save') }}</button>
+{{ form_end(form) }}

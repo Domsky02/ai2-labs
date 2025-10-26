@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit measurement{% endblock %}
+
+{% block body %}
+    <main class="container">
+        <h1>Edit weather data</h1>
+
+        {{ include('weather_data/_form.html.twig', {'button_label': 'Update'}) }}
+
+        <div class="actions">
+            <a href="{{ path('app_weatherdata_index') }}" class="back-link">back to list</a>
+
+            {{ include('weather_data/_delete_form.html.twig') }}
+        </div>
+    </main>
+{% endblock %}

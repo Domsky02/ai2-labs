@@ -1,0 +1,4 @@
+<form method="post" action="{{ path('app_weatherdata_delete', {'id': weather_data.id}) }}" onsubmit="return confirm('Czy na pewno chcesz usunąć ten pomiar?');" class="inline-block">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ weather_data.id) }}">
+    <button class="btn-delete">Delete</button>
+</form>

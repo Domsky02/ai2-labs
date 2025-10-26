@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dodaj Nowy Pomiar{% endblock %}
+
+{% block body %}
+    <main class="container">
+        <h1>Dodaj Nowy Pomiar Pogody</h1>
+
+        {# Formularz tworzenia nowej encji #}
+        {{ include('weather_data/_form.html.twig', {'button_label': 'Zapisz pomiar'}) }}
+
+        <a href="{{ path('app_weatherdata_index') }}" class="back-link">Powrót do listy</a>
+    </main>
+{% endblock %}
