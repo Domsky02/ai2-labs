@@ -27,6 +27,9 @@ security:
             logout:
                 path: app_logout
 
+            login_throttling:
+                max_attempts: 2
+
             # activate different ways to authenticate
             # https://symfony.com/doc/current/security.html#the-firewall
 
